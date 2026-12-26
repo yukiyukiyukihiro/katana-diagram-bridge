@@ -11,14 +11,23 @@ export interface RuntimeFragment {
   readonly transform: RuntimeFragmentTransform;
 }
 
+export interface RuntimeFragmentGroup extends RuntimeFragment {
+  readonly parts?: readonly RuntimeFragment[];
+}
+
 export class RuntimeBundleDefinition {
+  readonly fragments: readonly RuntimeFragment[];
+
   constructor(
     readonly name: RuntimeBundleName,
     readonly outputFile: string,
-    readonly fragments: readonly RuntimeFragment[],
+    fragments: readonly RuntimeFragmentGroup[],
     readonly entrypoint: string,
     readonly bundledEntryPath: string | null = null,
-  ) {}
+  ) {
+    // 通常生成・ソースマップ・入力の追跡は同じ物理ファイル順を使う。
+    this.fragments = fragments.flatMap(({ parts, ...first }) => [first, ...(parts ?? [])]);
+  }
 }
 
 export const RuntimeFragmentFactory = {
