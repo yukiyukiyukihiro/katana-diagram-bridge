@@ -784,9 +784,9 @@ dependencies = [
 
 [[package]]
 name = "katana-js-runtime"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "734458dba1dd66f4d346a0919ec20bd156902d2f02bf9b873e8fbf058c7ddb3e"
+checksum = "a7160142f78e6f2d39620831912025bd34c63eec1d284393dc53de661733a378"
 dependencies = [
  "fslock",
  "gzip-header",
