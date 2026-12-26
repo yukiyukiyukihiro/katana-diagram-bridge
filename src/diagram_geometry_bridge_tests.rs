@@ -1,6 +1,7 @@
 use super::super::{DiagramRuntimeScript, DiagramV8Runtime};
 use super::transformed_box;
 
+#[cfg(target_os = "macos")]
 #[path = "diagram_geometry_bridge_platform_tests.rs"]
 mod platform_tests;
 #[path = "diagram_geometry_bridge_v8_boundary_tests.rs"]
