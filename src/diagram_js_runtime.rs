@@ -65,7 +65,7 @@ impl DiagramV8Runtime {
 
     pub fn render(scripts: &[DiagramRuntimeScript<'_>]) -> Result<String, String> {
         JsRuntime::with_context(|scope| {
-            // 元実装の登録順を維持する。font bridgeはSVG font bridgeも登録する。
+            /* WHY: 元実装の登録順を維持する。font bridgeはSVG font bridgeも登録する。 */
             diagram_font_bridge::install(scope)?;
             diagram_geometry_bridge::install(scope)?;
 
