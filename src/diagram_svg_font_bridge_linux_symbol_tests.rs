@@ -15,15 +15,7 @@ fn real_v8_x_height_bridge_leaves_metric_undefined_for_isolated_symbol_font()
         .strip_prefix(concat!(env!("CARGO_CRATE_NAME"), "::"))
         .ok_or("Linux symbol test case is outside this crate")?;
     if std::env::var_os(CHILD_ENV).is_some() {
-        let script = r#"(() => {
-            const value = globalThis.__katanaMeasureSvgFontXHeight('Krr Symbol Fixture', 16, 400, false);
-            return value === undefined;
-        })()"#;
-        let observed = DiagramV8Runtime::render(&[DiagramRuntimeScript::borrowed(
-            "bridge-optional-isolated-symbol-x-height",
-            script,
-        )])?;
-        assert_eq!(observed, "true");
+        assert_symbol_font_metric_is_undefined()?;
         return Ok(());
     }
     let directory = tempfile::tempdir()?;
@@ -40,6 +32,19 @@ fn real_v8_x_height_bridge_leaves_metric_undefined_for_isolated_symbol_font()
         String::from_utf8_lossy(&output.stderr)
     );
     assert!(stdout.contains("test result: ok. 1 passed;"), "{stdout}");
+    Ok(())
+}
+
+fn assert_symbol_font_metric_is_undefined() -> Result<(), String> {
+    let script = r#"(() => {
+        const value = globalThis.__katanaMeasureSvgFontXHeight('Krr Symbol Fixture', 16, 400, false);
+        return value === undefined;
+    })()"#;
+    let observed = DiagramV8Runtime::render(&[DiagramRuntimeScript::borrowed(
+        "bridge-optional-isolated-symbol-x-height",
+        script,
+    )])?;
+    assert_eq!(observed, "true");
     Ok(())
 }
 
